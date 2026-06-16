@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+/* ── Brand tokens ── */
+:root {
+  --bg: #F7F6F4;
+  --surface: #ffffff;
+  --card: #F7F6F4;
+  --text: #2B2D2F;
+  --muted: #5E6063;
+  --muted2: #84878A;
+  --line: #ECEAE7;
+  --line2: #DEDCD8;
+  --accent: #EE6267;
+  --header-bg: rgba(247, 246, 244, 0.82);
+  --ph-a: #ffffff;
+  --ph-coral: #FBEEEE;
+  --ph-gray: #F1F0EE;
+}
+
+.dark {
+  --bg: #151618;
+  --surface: #1E2022;
+  --card: #26282B;
+  --text: #ECECEA;
+  --muted: #ADB0B2;
+  --muted2: #8C8F92;
+  --line: #313438;
+  --line2: #3A3D41;
+  --header-bg: rgba(21, 22, 24, 0.82);
+  --ph-a: #1A1C1E;
+  --ph-coral: #2E2729;
+  --ph-gray: #242629;
+}
+
+@theme inline {
+  --color-accent: var(--accent);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-brand-text: var(--text);
+  --color-muted: var(--muted);
+  --color-muted2: var(--muted2);
+  --color-line: var(--line);
+  --color-line2: var(--line2);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* ── Base ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background 0.35s ease, color 0.35s ease;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+section {
+  scroll-margin-top: 78px;
+}
+
+/* ── Scroll reveal ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal[data-visible] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-line {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.reveal-line[data-visible] {
+  opacity: 1;
+}
+
+.reveal-line[data-visible] .line-bar {
+  animation: md-line 0.6s ease forwards;
+}
+
+@keyframes md-line {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* ── Stripe placeholders ── */
+.ph-coral {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--ph-a) 0px,
+    var(--ph-a) 9px,
+    var(--ph-coral) 9px,
+    var(--ph-coral) 18px
+  );
+}
+
+.ph-gray {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--ph-a) 0px,
+    var(--ph-a) 9px,
+    var(--ph-gray) 9px,
+    var(--ph-gray) 18px
+  );
+}
+
+.ph-dark-coral {
+  background: repeating-linear-gradient(
+    135deg,
+    #33363a 0px,
+    #33363a 10px,
+    #3b3034 10px,
+    #3b3034 20px
+  );
+}
+
+.ph-dark-gray {
+  background: repeating-linear-gradient(
+    135deg,
+    #33363a 0px,
+    #33363a 10px,
+    #393b3e 10px,
+    #393b3e 20px
+  );
+}
+
+/* ── Service cards ── */
+.svc-card {
+  border: 1px solid var(--line);
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+
+.svc-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 0 1.5px var(--accent), 0 16px 32px rgba(43, 45, 47, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
